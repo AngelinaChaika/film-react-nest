@@ -1,17 +1,19 @@
 import { Module } from '@nestjs/common';
-import {ConfigModule} from "@nestjs/config";
+import { ConfigModule } from '@nestjs/config';
 
-import {configProvider} from "./app.config.provider";
+import { FilmsModule } from './films/films.module';
+import { OrderModule } from './order/order.module';
+import { RepositoryModule } from './repository/repository.module';
 
 @Module({
   imports: [
-	ConfigModule.forRoot({
-          isGlobal: true,
-          cache: true
-      }),
-      // @todo: Добавьте раздачу статических файлов из public
+    ConfigModule.forRoot({
+      isGlobal: true,
+      cache: true,
+    }),
+    FilmsModule,
+    OrderModule,
+    RepositoryModule,
   ],
-  controllers: [],
-  providers: [configProvider],
 })
 export class AppModule {}
